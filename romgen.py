@@ -179,12 +179,14 @@ def fmt_comment(comment):
 
 def see_help():
     print('romgen.py <[NAMEID]_[X]x[Y]p[BPP].[EXT]>')
+    print('  utility for creating ROM files from ordinary bitmaps')
     print('options:')
     print('  -h   display this help message and exit')
     print('  -n   no comments for each glyph')
     print('  -x   strip all comments')
-    print('  -dX  drop X last rows from each glyph')
-    print('  -sY  use schema Y, pass "h" for schema help')
+    print('  -dN  drop N last rows from each glyph (Y-N), applied before pad')
+    print('  -pN  pad each glyphs last row N times (Y+N), applied after drop')
+    print('  -sS  use schema S, use "-sh" for schema help')
 
 
 def see_schema_help():
