@@ -13,6 +13,7 @@ class ProgramError(RuntimeError):
 
 filename_tmpl = r'([a-zA-Z0-9]+)_([0-9]+)x([0-9]+)p([0-9]+).[a-zA-Z]+'
 
+
 def decode_filename(filename):
     m = re.match(filename_tmpl, filename)
     if m is None:
@@ -23,6 +24,7 @@ def decode_filename(filename):
 
 def create_filename(nameid, x, y, bpp):
     return f'{nameid}_{x}x{y}p{bpp}.pix'
+
 
 def check_imgsz(glysz, imgsz):
     x, y = glysz
@@ -178,7 +180,8 @@ def fmt_comment(comment):
 
 
 def see_help():
-    print('romgen.py <[NAMEID]_[X]x[Y]p[BPP].[EXT]>')
+    print('romgen.py <[NAMEID]_[X]x[Y]p[BPP].[EXT]> [-h] [-n] [-x] [-dN]')
+    print('          [-pN] [-sS]')
     print('  utility for creating ROM files from ordinary bitmaps')
     print('options:')
     print('  -h   display this help message and exit')
